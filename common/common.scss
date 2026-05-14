@@ -5,6 +5,7 @@
 
   .wrap {
     box-sizing: border-box;
+    width: 100%;
   }
 
   .flexbox {
@@ -136,6 +137,7 @@
   min-height: 85vh;
 }
 
+// ── Tablet / large mobile ──────────────────────────────────────────────────
 @media screen and (max-width: $large-width) {
   .custom-footer {
     .first-box {
@@ -163,30 +165,62 @@
       margin-top: 1em;
     }
 
+    // Force every section onto its own full-width row
     .first-box,
     .second-box,
     .third-box {
       flex: 1 1 100%;
+      width: 100%;
     }
   }
 }
 
+// ── Mobile (≤ 700 px) ──────────────────────────────────────────────────────
 @media screen and (width <= 700px) {
   .custom-footer {
     .first-box {
       width: 100%;
     }
 
+    // Two-column grid for link sections
+    .second-box {
+      width: 100%;
+
+      .links {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25em 1em;
+        justify-content: unset;
+        width: 100%;
+      }
+    }
+
     .list {
-      margin-top: 1em;
-      display: inline-block;
-      vertical-align: top;
-      min-width: 50%;
+      margin: 0;
       font-size: $font-up-1;
     }
 
-    .links {
-      display: inline-block;
+    // Bottom bar stacks vertically on small screens
+    .third-box {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 1em 0;
+    }
+
+    .footer-links {
+      flex: unset;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 0;
+    }
+
+    .social {
+      justify-content: flex-start;
+
+      .social-link {
+        margin: 0 8px 0 0;
+      }
     }
   }
 }
