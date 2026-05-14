@@ -263,6 +263,14 @@
   }
 }
 
+// Remove padding interno do Discourse que causa gap acima do rodapé (especialmente no mobile)
+#main-outlet {
+  padding-bottom: 0 !important;
+}
+.list-container .footer-container {
+  display: none !important;
+}
+
 .static-login .custom-footer {
   margin-top: 3em;
 }
