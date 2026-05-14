@@ -1,7 +1,8 @@
-// Force footer visibility on mobile.
-// Another theme in this Discourse instance (ID 145) applies
-// `display: none !important` to `.custom-footer` on mobile.
-// This override restores it.
+// Force the footer to display on mobile.
+// Theme 145 on this Discourse instance applies:
+//   .custom-footer { display: none !important; }
+// on the mobile stylesheet. This overrides it.
 .custom-footer {
   display: flex !important;
+  flex-wrap: wrap !important;
 }
