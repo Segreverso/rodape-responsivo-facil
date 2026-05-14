@@ -3,35 +3,39 @@
   flex-wrap: wrap !important;
   background: var(--primary);
 
-  // .wrap do Discourse precisa de width explícito para expandir corretamente
+  // .wrap precisa de width explícito para expandir corretamente no Discourse
   .wrap {
     box-sizing: border-box;
     width: 100%;
+    padding: 0 1em;
   }
 
   // ── Layout principal via CSS Grid ────────────────────────────────────────
-  // Usamos Grid (não Flex) para imunidade a conflitos com temas externos
-  // que sobrescrevem flex-wrap/flex com !important.
+  // Grid (não Flex) para ser imune a conflitos com temas externos
   .flexbox {
     display: grid !important;
-    grid-template-columns: 22% 1fr !important;
+    grid-template-columns: auto 1fr !important;
     grid-template-rows: auto auto !important;
     width: 100%;
-    gap: 0 1.5em;
+    gap: 0 2em;
     color: var(--secondary);
-    padding: 2em 0 1em 0;
+    padding: 2.5em 0 1em 0;
+    align-items: start;
   }
 
-  // ── Coluna da marca (esq, 22%) ───────────────────────────────────────────
+  // ── Coluna da marca (esq) ───────────────────────────────────────────
   .first-box {
     grid-column: 1;
     grid-row: 1;
-    max-width: 100%;
+    max-width: 260px;
+    min-width: 200px;
+    padding-right: 1em;
+    box-sizing: border-box;
 
     .heading {
       font-size: $font-up-2;
       font-weight: bold;
-      margin-bottom: 0.5em;
+      margin-bottom: 0.6em;
       display: block;
       color: var(--tertiary);
     }
@@ -49,33 +53,62 @@
     grid-row: 1;
     max-width: 100%;
 
+    // Divide as 3 seções igualmente
     .links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      height: 100%;
-
-      ul {
-        list-style: none;
-        margin: 0;
-        min-width: 100px;
-      }
-
-      li {
-        margin: 0.5em 0;
-      }
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 0 1em;
+      width: 100%;
     }
   }
 
-  // ── Barra inferior (largura total, nova linha) ───────────────────────────
+  // Cada coluna de links
+  .list {
+    margin: 0;
+
+    span {
+      font-weight: bold;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: 0.75em;
+      font-size: 0.95em;
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    ul li {
+      margin: 0.4em 0;
+    }
+  }
+
+  // Links de navegação
+  .footer-section-link-wrapper a {
+    color: var(--secondary-high);
+    transition: color 0.15s ease;
+    text-decoration: none;
+    font-size: $font-down-1;
+
+    &:hover {
+      color: var(--tertiary);
+    }
+  }
+
+  // ── Barra inferior (largura total, nova linha) ────────────────────────────
   .third-box {
     grid-column: 1 / -1;
     grid-row: 2;
-    width: 100%;
     display: flex;
+    flex-direction: row;
     align-items: center;
-    border-top: 1px solid rgb(var(--primary-low-rgb), 0.05);
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.5em 0;
     margin-top: 0.5em;
+    flex-wrap: nowrap;
 
     .social {
       display: flex;
@@ -84,7 +117,7 @@
       justify-content: flex-end;
 
       .social-link {
-        margin: 20px 10px;
+        margin: 1em 0.5em;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -106,7 +139,7 @@
 
     .small-link {
       color: var(--secondary-high);
-      margin: 0 0.25em;
+      margin: 0 0.4em;
       font-size: $font-down-2;
       text-decoration: none;
     }
@@ -117,30 +150,6 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-  }
-
-  // Título de cada seção de links
-  .list span {
-    font-weight: bold;
-    color: var(--tertiary);
-    display: block;
-    margin-bottom: 0.6em;
-  }
-
-  .list {
-    margin: 0 0 0 2em;
-  }
-
-  // Links de navegação
-  .footer-section-link-wrapper a {
-    color: var(--secondary-high);
-    transition: color 0.15s ease;
-    text-decoration: none;
-    font-size: $font-down-1;
-
-    &:hover {
-      color: var(--tertiary);
-    }
   }
 
   .d-icon {
@@ -160,8 +169,9 @@
   }
 }
 
+// Corrige o excesso de espaço vazio acima do rodapé
 #main-outlet {
-  min-height: 85vh;
+  min-height: 50vh !important;
 }
 
 // ── Tablet ≤ 1110px ──────────────────────────────────────────────────────────
@@ -170,13 +180,16 @@
     .flexbox {
       grid-template-columns: 1fr !important;
       grid-template-rows: auto auto auto !important;
+      gap: 0;
     }
 
     .first-box {
       grid-column: 1;
       grid-row: 1;
-      border-bottom: 1px solid rgb(var(--primary-low-rgb), 0.05);
-      margin-bottom: 1em;
+      max-width: 100%;
+      padding-right: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 1.5em;
       padding-bottom: 1em;
     }
 
@@ -185,19 +198,13 @@
       grid-row: 2;
 
       .links {
-        justify-content: space-between;
+        grid-template-columns: repeat(3, 1fr) !important;
       }
     }
 
     .third-box {
       grid-column: 1;
       grid-row: 3;
-      margin-top: 0.5em;
-    }
-
-    .list {
-      margin: 0;
-      margin-top: 1em;
     }
   }
 }
@@ -211,42 +218,42 @@
 
     // Grid 2 colunas para as seções de links
     .second-box .links {
-      display: grid !important;
       grid-template-columns: 1fr 1fr !important;
-      gap: 1em !important;
+      gap: 1.25em 0.5em !important;
       justify-items: start;
-      width: 100%;
     }
 
     .list {
-      margin: 0;
-      font-size: $font-up-1;
-
       span {
         font-size: 0.8em;
         text-transform: uppercase;
         letter-spacing: 0.05em;
+        margin-bottom: 0.5em;
       }
     }
 
-    // Barra inferior empilhada verticalmente
+    // Barra inferior centralizada e empilhada verticalmente
     .third-box {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 0;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 12px;
+      padding: 1em 0;
+      margin-top: 1em;
     }
 
     .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0;
+      justify-content: center;
+      gap: 4px;
+    }
+    
+    .small-link {
+      padding: 2px 4px;
     }
 
     .social {
       flex-wrap: wrap !important;
-      justify-content: flex-start !important;
-      gap: 6px;
+      justify-content: center !important;
+      gap: 8px;
 
       .social-link {
         margin: 0 !important;
