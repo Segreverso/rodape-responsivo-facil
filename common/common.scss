@@ -8,6 +8,7 @@
     width: 100%;
   }
 
+  // ── Linha principal ──────────────────────────────────────
   .flexbox {
     width: 100%;
     display: flex;
@@ -16,6 +17,7 @@
     padding: 2em 0 1em 0;
   }
 
+  // ── Coluna da marca (esquerda, 20%) ──────────────────────
   .first-box {
     max-width: 20%;
 
@@ -32,6 +34,7 @@
     }
   }
 
+  // ── Colunas de links (restante) ──────────────────────────
   .second-box {
     flex: 1;
 
@@ -52,6 +55,7 @@
     }
   }
 
+  // ── Barra inferior (100% largura) ────────────────────────
   .third-box {
     width: 100%;
     display: flex;
@@ -96,11 +100,13 @@
     flex: 1;
   }
 
+  // Título de cada seção de links
   .list span {
     font-weight: bold;
     color: var(--tertiary);
   }
 
+  // Links de navegação
   .footer-section-link-wrapper a {
     color: var(--secondary-high);
     transition: color 0.15s ease;
@@ -133,11 +139,11 @@
 }
 
 #main-outlet {
-  // stick footer to bottom of short pages
+  // Mantém o footer no fundo em páginas curtas
   min-height: 85vh;
 }
 
-// ── Tablet / large mobile ──────────────────────────────────────────────────
+// ── Tablet (≤ $large-width ≈ 1110px) ────────────────────────────────────────
 @media screen and (max-width: $large-width) {
   .custom-footer {
     .first-box {
@@ -147,8 +153,7 @@
       padding-bottom: 1em;
 
       .blurb {
-        display: flex;
-        align-items: center;
+        display: block;
       }
     }
 
@@ -165,32 +170,33 @@
       margin-top: 1em;
     }
 
-    // Force every section onto its own full-width row
+    // Todos os blocos em coluna, 100% de largura
     .first-box,
     .second-box,
     .third-box {
       flex: 1 1 100%;
       width: 100%;
+      max-width: 100%;
     }
   }
 }
 
-// ── Mobile (≤ 700 px) ──────────────────────────────────────────────────────
+// ── Mobile (≤ 700px) ─────────────────────────────────────────────────────────
 @media screen and (width <= 700px) {
   .custom-footer {
     .first-box {
       width: 100%;
     }
 
-    // Two-column grid for link sections
+    // Grid de 2 colunas para as seções de links
     .second-box {
       width: 100%;
 
       .links {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr 1fr;
         gap: 1.25em 1em;
-        justify-content: unset;
+        justify-items: start;
         width: 100%;
       }
     }
@@ -198,28 +204,32 @@
     .list {
       margin: 0;
       font-size: $font-up-1;
+
+      ul li {
+        margin: 0.4em 0;
+      }
     }
 
-    // Bottom bar stacks vertically on small screens
+    // Barra inferior empilhada verticalmente
     .third-box {
       flex-direction: column;
       align-items: flex-start;
       gap: 12px;
-      padding: 1em 0;
+      padding: 12px 0;
     }
 
     .footer-links {
       flex: unset;
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 0;
+      gap: 2px 0;
     }
 
     .social {
       justify-content: flex-start;
 
       .social-link {
-        margin: 0 8px 0 0;
+        margin: 0 10px 0 0;
       }
     }
   }
@@ -229,7 +239,7 @@
   margin-top: 3em;
 }
 
-// Avoids an issue with the Horizon theme
+// Correção para o tema Horizon
 .experimental-screen__bottom-left,
 .experimental-screen__bottom-right,
 .experimental-screen__bottom-bar {
