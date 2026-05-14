@@ -270,6 +270,12 @@
 .list-container .footer-container {
   display: none !important;
 }
+#list-area {
+  margin-bottom: 0 !important;
+}
+.list-container {
+  padding-bottom: 0 !important;
+}
 
 .static-login .custom-footer {
   margin-top: 3em;
