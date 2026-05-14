@@ -286,3 +286,8 @@
 .experimental-screen__bottom-bar {
   display: none;
 }
+
+// Esconder rodapé durante o carregamento de novas páginas (spinner)
+body.has-route-loading-spinner .custom-footer {
+  display: none !important;
+}
