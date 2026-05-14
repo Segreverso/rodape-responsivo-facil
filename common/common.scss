@@ -169,10 +169,7 @@
   }
 }
 
-// Corrige o excesso de espaço vazio acima do rodapé
-#main-outlet {
-  min-height: 50vh !important;
-}
+
 
 // ── Tablet ≤ 1110px ──────────────────────────────────────────────────────────
 @media screen and (max-width: 1110px) {
