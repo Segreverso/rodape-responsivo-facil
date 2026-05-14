@@ -23,6 +23,7 @@
       font-weight: bold;
       margin-bottom: 0.5em;
       display: block;
+      color: var(--tertiary);
     }
 
     .blurb {
@@ -96,10 +97,16 @@
 
   .list span {
     font-weight: bold;
+    color: var(--tertiary);
   }
 
   .footer-section-link-wrapper a {
     color: var(--secondary-high);
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: var(--tertiary);
+    }
   }
 
   .list {

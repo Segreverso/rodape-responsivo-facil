@@ -1,14 +1,59 @@
 heading:
-  default: "This is a header"
+  default: "Arte"
   max: 25
 
 blurb:
-  default: "Ius vitae ornatus at, ei mea sumo quot dicant. Ei tale democritum eos, in mea timeam accumsan forensibus. Ei his aperiam suavitate. Et debitis convenire sea, viris dictas latine."
+  default: "Um espaço para trocar ideias, aprender e compartilhar com a comunidade."
   max: 180
 
 sections:
   type: objects
-  default: []
+  default:
+    - text: Explorar
+      title: Navegação
+      links:
+        - text: Início
+          url: "/latest"
+          target: _self
+          title: Ver tópicos recentes
+        - text: Categorias
+          url: "/categories"
+          target: _self
+          title: Ver categorias
+        - text: Tags
+          url: "/tags"
+          target: _self
+          title: Ver tags
+        - text: Mais votados
+          url: "/top"
+          target: _self
+          title: Ver tópicos em destaque
+    - text: Ajuda
+      title: Comunidade
+      links:
+        - text: FAQ
+          url: "/faq"
+          target: _self
+          title: Perguntas frequentes
+        - text: Diretrizes
+          url: "/guidelines"
+          target: _self
+          title: Regras da comunidade
+        - text: Sobre
+          url: "/about"
+          target: _self
+          title: Sobre a comunidade
+    - text: Acesso
+      title: Conta
+      links:
+        - text: Entrar
+          url: "/login"
+          target: _self
+          title: Fazer login
+        - text: Cadastrar
+          url: "/signup"
+          target: _self
+          title: Criar conta
   schema:
     name: link section
     identifier: text
@@ -44,7 +89,7 @@ sections:
                 max_length: 2048
             target:
               type: enum
-              default: _blank
+              default: _self
               choices:
                 - _blank
                 - _self
@@ -68,15 +113,18 @@ sections:
 small_links:
   type: objects
   default:
-    - text: Privacy
-      url: "#"
-      target: _blank
-    - text: Terms of service
-      url: "#"
-      target: _blank
-    - text: About
-      url: "#"
-      target: _blank
+    - text: Privacidade
+      url: "/privacy"
+      target: _self
+    - text: Termos de Serviço
+      url: "/tos"
+      target: _self
+    - text: Diretrizes
+      url: "/guidelines"
+      target: _self
+    - text: Sobre
+      url: "/about"
+      target: _self
   schema:
     name: small link
     identifier: text
@@ -96,7 +144,7 @@ small_links:
           url: true
       target:
         type: enum
-        default: _blank
+        default: _self
         choices:
           - _blank
           - _self
@@ -111,21 +159,31 @@ small_links:
 social_links:
   type: objects
   default:
-    - text: Facebook
-      title: Join us on Facebook
-      url: "#"
+    - text: Instagram
+      title: Siga no Instagram @osegredin
+      url: "https://www.instagram.com/osegredin/"
       target: _blank
-      icon_name: fab-facebook
-    - text: Twitter
-      title: Show some love on Twitter
-      url: "#"
-      target: _blank
-      icon_name: fab-twitter
-    - text: Youtube
-      title: Check out our latest videos on Youtube
-      url: "#"
+      icon_name: fab-instagram
+    - text: YouTube
+      title: Assista no YouTube @osegredin
+      url: "https://www.youtube.com/@osegredin"
       target: _blank
       icon_name: fab-youtube
+    - text: Threads
+      title: Siga no Threads @osegredin
+      url: "https://www.threads.com/@osegredin"
+      target: _blank
+      icon_name: fab-threads
+    - text: TikTok
+      title: Siga no TikTok @osegredin
+      url: "https://www.tiktok.com/@osegredin"
+      target: _blank
+      icon_name: fab-tiktok
+    - text: Podcast
+      title: Ouça o Segredin Cast no Spotify
+      url: "https://open.spotify.com/show/2lzTP4lmHFBuObODuqtWmP"
+      target: _blank
+      icon_name: fab-spotify
   schema:
     name: social link
     identifier: text
@@ -166,6 +224,6 @@ show_footer_on_login_required_page:
   default: true
 
 svg_icons:
-  default: "fab-facebook|fab-twitter|fab-youtube"
+  default: "fab-instagram|fab-youtube|fab-threads|fab-tiktok|fab-spotify"
   type: "list"
   list_type: "compact"

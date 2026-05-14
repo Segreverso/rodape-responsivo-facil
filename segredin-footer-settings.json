@@ -1,0 +1,160 @@
+[
+  {
+    "setting": "heading",
+    "value": "Segredin.com"
+  },
+  {
+    "setting": "blurb",
+    "value": "Um espaco para trocar ideias, aprender e compartilhar com a comunidade."
+  },
+  {
+    "setting": "sections",
+    "value": [
+      {
+        "text": "Explorar",
+        "title": "Navegacao",
+        "links": [
+          {
+            "text": "Inicio",
+            "url": "/latest",
+            "target": "_self",
+            "title": "Ver topicos recentes"
+          },
+          {
+            "text": "Categorias",
+            "url": "/categories",
+            "target": "_self",
+            "title": "Ver categorias"
+          },
+          {
+            "text": "Tags",
+            "url": "/tags",
+            "target": "_self",
+            "title": "Ver tags"
+          },
+          {
+            "text": "Mais votados",
+            "url": "/top",
+            "target": "_self",
+            "title": "Ver topicos em destaque"
+          }
+        ]
+      },
+      {
+        "text": "Ajuda",
+        "title": "Comunidade",
+        "links": [
+          {
+            "text": "FAQ",
+            "url": "/faq",
+            "target": "_self",
+            "title": "Perguntas frequentes"
+          },
+          {
+            "text": "Diretrizes",
+            "url": "/guidelines",
+            "target": "_self",
+            "title": "Regras da comunidade"
+          },
+          {
+            "text": "Sobre",
+            "url": "/about",
+            "target": "_self",
+            "title": "Sobre a comunidade"
+          }
+        ]
+      },
+      {
+        "text": "Acesso",
+        "title": "Conta",
+        "links": [
+          {
+            "text": "Entrar",
+            "url": "/login",
+            "target": "_self",
+            "title": "Fazer login"
+          },
+          {
+            "text": "Cadastrar",
+            "url": "/signup",
+            "target": "_self",
+            "title": "Criar conta"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "setting": "small_links",
+    "value": [
+      {
+        "text": "Privacidade",
+        "url": "/privacy",
+        "target": "_self"
+      },
+      {
+        "text": "Termos de Servico",
+        "url": "/tos",
+        "target": "_self"
+      },
+      {
+        "text": "Diretrizes",
+        "url": "/guidelines",
+        "target": "_self"
+      },
+      {
+        "text": "Sobre",
+        "url": "/about",
+        "target": "_self"
+      }
+    ]
+  },
+  {
+    "setting": "social_links",
+    "value": [
+      {
+        "text": "Instagram",
+        "title": "Siga no Instagram @osegredin",
+        "url": "https://www.instagram.com/osegredin/",
+        "target": "_blank",
+        "icon_name": "fab-instagram"
+      },
+      {
+        "text": "YouTube",
+        "title": "Assista no YouTube @osegredin",
+        "url": "https://www.youtube.com/@osegredin",
+        "target": "_blank",
+        "icon_name": "fab-youtube"
+      },
+      {
+        "text": "TikTok",
+        "title": "Siga no TikTok @osegredin",
+        "url": "https://www.tiktok.com/@osegredin",
+        "target": "_blank",
+        "icon_name": "fab-tiktok"
+      },
+      {
+        "text": "Threads",
+        "title": "Siga no Threads @osegredin",
+        "url": "https://www.threads.com/@osegredin",
+        "target": "_blank",
+        "icon_name": "fab-instagram"
+      },
+      {
+        "text": "Podcast",
+        "title": "Segredin Cast no Spotify",
+        "url": "https://open.spotify.com/show/2lzTP4lmHFBuObODuqtWmP",
+        "target": "_blank",
+        "icon_name": "fab-spotify"
+      }
+    ]
+  },
+  {
+    "setting": "show_footer_on_login_required_page",
+    "value": true
+  },
+  {
+    "setting": "svg_icons",
+    "value": "fab-instagram|fab-youtube|fab-tiktok|fab-spotify"
+  }
+]
