@@ -3,28 +3,30 @@
   flex-wrap: wrap !important;
   background: var(--primary);
 
-  // O .wrap do Discourse já tem max-width e margin:auto
-  // Forçamos width:100% para garantir que o flexbox filho se expanda
+  // .wrap do Discourse precisa de width explícito para expandir corretamente
   .wrap {
     box-sizing: border-box;
     width: 100%;
   }
 
-  // ── Linha principal ──────────────────────────────────────────────────────
+  // ── Layout principal via CSS Grid ────────────────────────────────────────
+  // Usamos Grid (não Flex) para imunidade a conflitos com temas externos
+  // que sobrescrevem flex-wrap/flex com !important.
   .flexbox {
+    display: grid !important;
+    grid-template-columns: 22% 1fr !important;
+    grid-template-rows: auto auto !important;
     width: 100%;
-    display: flex;
-    flex-wrap: wrap;
+    gap: 0 1.5em;
     color: var(--secondary);
     padding: 2em 0 1em 0;
   }
 
-  // ── Coluna da marca (esquerda, 22% fixo — igual ao GamerNation) ──────────
+  // ── Coluna da marca (esq, 22%) ───────────────────────────────────────────
   .first-box {
-    flex: 0 0 22%;
-    max-width: 22%;
-    min-width: 180px;
-    padding-right: 1.5em;
+    grid-column: 1;
+    grid-row: 1;
+    max-width: 100%;
 
     .heading {
       font-size: $font-up-2;
@@ -41,9 +43,11 @@
     }
   }
 
-  // ── Colunas de links (ocupa o restante) ──────────────────────────────────
+  // ── Colunas de navegação (dir, restante) ─────────────────────────────────
   .second-box {
-    flex: 1 1 0%;
+    grid-column: 2;
+    grid-row: 1;
+    max-width: 100%;
 
     .links {
       display: flex;
@@ -63,16 +67,19 @@
     }
   }
 
-  // ── Barra inferior (sempre 100% — nunca na mesma linha dos blocos) ────────
+  // ── Barra inferior (largura total, nova linha) ───────────────────────────
   .third-box {
+    grid-column: 1 / -1;
+    grid-row: 2;
     width: 100%;
     display: flex;
     align-items: center;
     border-top: 1px solid rgb(var(--primary-low-rgb), 0.05);
+    margin-top: 0.5em;
 
     .social {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: flex-end;
 
@@ -101,32 +108,39 @@
       color: var(--secondary-high);
       margin: 0 0.25em;
       font-size: $font-down-2;
+      text-decoration: none;
     }
   }
 
   .footer-links {
     flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
   }
 
-  // Título de cada coluna de links
+  // Título de cada seção de links
   .list span {
     font-weight: bold;
     color: var(--tertiary);
+    display: block;
+    margin-bottom: 0.6em;
+  }
+
+  .list {
+    margin: 0 0 0 2em;
   }
 
   // Links de navegação
   .footer-section-link-wrapper a {
     color: var(--secondary-high);
     transition: color 0.15s ease;
+    text-decoration: none;
+    font-size: $font-down-1;
 
     &:hover {
       color: var(--tertiary);
     }
-  }
-
-  .list {
-    margin: 1em;
-    margin-top: 0;
   }
 
   .d-icon {
@@ -150,31 +164,35 @@
   min-height: 85vh;
 }
 
-// ── Tablet ≤ 1110px (igual ao GamerNation) ──────────────────────────────────
+// ── Tablet ≤ 1110px ──────────────────────────────────────────────────────────
 @media screen and (max-width: 1110px) {
   .custom-footer {
-    .first-box,
-    .second-box,
-    .third-box {
-      flex: 1 1 100%;
-      width: 100%;
-      max-width: 100%;
+    .flexbox {
+      grid-template-columns: 1fr !important;
+      grid-template-rows: auto auto auto !important;
     }
 
     .first-box {
-      min-width: unset;
-      padding-right: 0;
+      grid-column: 1;
+      grid-row: 1;
       border-bottom: 1px solid rgb(var(--primary-low-rgb), 0.05);
       margin-bottom: 1em;
       padding-bottom: 1em;
     }
 
-    .third-box {
-      margin-top: 0.5em;
+    .second-box {
+      grid-column: 1;
+      grid-row: 2;
+
+      .links {
+        justify-content: space-between;
+      }
     }
 
-    .second-box .links {
-      justify-content: space-between;
+    .third-box {
+      grid-column: 1;
+      grid-row: 3;
+      margin-top: 0.5em;
     }
 
     .list {
@@ -184,45 +202,54 @@
   }
 }
 
-// ── Mobile ≤ 700px (igual ao GamerNation) ───────────────────────────────────
+// ── Mobile ≤ 700px ───────────────────────────────────────────────────────────
 @media screen and (max-width: 700px) {
   .custom-footer {
     .first-box {
-      width: 100%;
+      text-align: center;
     }
 
-    // Grid 2 colunas — mesma abordagem do GamerNation
+    // Grid 2 colunas para as seções de links
     .second-box .links {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5em 1em;
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 1em !important;
+      justify-items: start;
+      width: 100%;
     }
 
     .list {
       margin: 0;
       font-size: $font-up-1;
+
+      span {
+        font-size: 0.8em;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
     }
 
-    // Barra inferior empilhada
+    // Barra inferior empilhada verticalmente
     .third-box {
-      flex-wrap: wrap;
       flex-direction: column;
       align-items: flex-start;
-      gap: 8px;
+      gap: 10px;
       padding: 12px 0;
     }
 
     .footer-links {
-      flex: unset;
       display: flex;
       flex-wrap: wrap;
+      gap: 0;
     }
 
     .social {
-      justify-content: flex-start;
+      flex-wrap: wrap !important;
+      justify-content: flex-start !important;
+      gap: 6px;
 
       .social-link {
-        margin: 0 10px 0 0;
+        margin: 0 !important;
       }
     }
   }
