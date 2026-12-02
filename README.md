@@ -4,7 +4,7 @@
 Theme Component para Discourse baseado no componente oficial *Easy Responsive Footer* (`about.json`, licença MIT), customizado com as configurações do **Segredin.com** (`segredin-footer-settings.json`) para exibir um rodapé institucional responsivo com seções de navegação, links legais e redes sociais oficiais (`@osegredin`, Segredin Cast).
 
 - **Repositório GitLab (`origin`):** `git@gitlab.com:segreverso/rodape-responsivo-facil.git` (**Público**)
-- **Espelho GitHub Recomendado:** `Segreverso/rodape-responsivo-facil` (**Público** — criar no GitHub se desejar espelho duplo como `discourse-points-segredin` e `radio-mmm`)
+- **Espelho GitHub (`github`):** `git@github.com:Segreverso/rodape-responsivo-facil.git` (**Público** — sincronizado com o GitLab)
 - **Tópico Meta Original:** https://meta.discourse.org/t/easy-responsive-footer/95818
 - **Ecossistema:** Segredin (`segredin.com`) | [custom-css](../custom-css/README.md)
 
