@@ -1,28 +1,33 @@
-# Rodapé Responsivo Fácil (`rodape-responsivo-facil`)
+# Rodapé Responsivo (Discourse) (`rodape-responsivo-facil`)
 
-## Visão Geral
-Theme Component para Discourse baseado no componente oficial *Easy Responsive Footer* (`about.json`, licença MIT), customizado com as configurações do **Segredin.com** (`segredin-footer-settings.json`) para exibir um rodapé institucional responsivo com seções de navegação, links legais e redes sociais oficiais (`@osegredin`, Segredin Cast).
-
-- **Repositório GitLab (`origin`):** `git@gitlab.com:segreverso/rodape-responsivo-facil.git` (**Público**)
-- **Espelho GitHub (`github`):** `git@github.com:Segreverso/rodape-responsivo-facil.git` (**Público** — sincronizado com o GitLab)
-- **Tópico Meta Original:** https://meta.discourse.org/t/easy-responsive-footer/95818
-- **Ecossistema:** Segredin (`segredin.com`) | [custom-css](../custom-css/README.md)
+> **Resumo:** Componente de tema para Discourse baseado no *Easy Responsive Footer* (licença MIT) e adaptado com as configurações oficiais do **Segredin.com** (`segredin-footer-settings.json`). Ele exibe um rodapé institucional responsivo com colunas de navegação, links legais e ícones das redes sociais da comunidade, integrando-se tanto ao tema escuro quanto ao claro.
 
 ---
 
-## Principais Funcionalidades
-- **Layout Responsivo em Grid:** 3 colunas principais no Desktop e adaptação limpa para 2 colunas no Mobile (evitando margens residuais nos wrappers do Discourse).
-- **Configuração via `settings.yml` + `segredin-footer-settings.json`:** Seções *Explorar*, *Ajuda*, *Acesso*, *Small Links* (Privacidade, ToS, Diretrizes, Sobre) e ícones sociais (`Instagram`, `YouTube`, `TikTok`, `Threads`, `Podcast Spotify`).
-- **Arquitetura Glimmer Moderna:** Componentes `.gjs` (`custom-footer.gjs`) nos outlets `below-footer` e `below-login`, com suporte a `show_footer_on_login_required_page` e migrations de settings.
+## 📋 Ficha Técnica
+| Item | Detalhe |
+| :--- | :--- |
+| **Stack** | Discourse Theme Component (`about.json`), Glimmer (`.gjs`), SCSS, YAML (`settings.yml`), RSpec / QUnit |
+| **Status** | Ativo em Produção (`segredin.com`) |
+| **Ecossistema** | Segredin (`segredin.com`) |
+| **Repositório** | `git@gitlab.com:segreverso/rodape-responsivo-facil.git` (Público) \| Espelho `git@github.com:Segreverso/rodape-responsivo-facil.git` (Público) |
+| **Relacionados** | [custom-css](../custom-css/README.md) \| [Tópico Meta Original](https://meta.discourse.org/t/easy-responsive-footer/95818) \| [ROADMAP.md](ROADMAP.md) |
 
 ---
 
-## Estrutura de Arquivos
+## ✨ Funcionalidades Principais
+- **Layout Responsivo em Grid:** Organiza 3 colunas principais no Desktop e 2 colunas limpas no Mobile, evitando margens residuais nos wrappers nativos do Discourse.
+- **Preset Versionado (`segredin-footer-settings.json`):** Reúne as seções *Explorar*, *Ajuda*, *Acesso*, *Small Links* (Privacidade, ToS, Diretrizes, Sobre) e redes sociais (`Instagram`, `YouTube`, `TikTok`, `Threads`, `Podcast Spotify` / `@osegredin`, Segredin Cast).
+- **Arquitetura Glimmer Moderna:** Utiliza `custom-footer.gjs` nos outlets `below-footer` e `below-login`, com suporte a `show_footer_on_login_required_page`, tradução em `locales/pt_BR.yml` e 4 migrations de settings.
+
+---
+
+## 🗂️ Estrutura do Projeto
 ```text
 rodape-responsivo-facil/
 ├── about.json
 ├── settings.yml
-├── segredin-footer-settings.json              # Backup/preset das configurações usadas no Segredin.com
+├── segredin-footer-settings.json              # Preset das configurações usadas no Segredin.com
 ├── common/common.scss
 ├── mobile/mobile.scss
 ├── javascripts/discourse/
@@ -38,12 +43,12 @@ rodape-responsivo-facil/
 
 ---
 
-## Instalação e Configuração no Discourse
-1. Instale em **Admin → Personalizar → Temas → Componentes** via repositório público `https://gitlab.com/segreverso/rodape-responsivo-facil.git`.
-2. Vincule aos temas ativos do Segredin (Dark e Light).
-3. Use `segredin-footer-settings.json` como referência caso precise restaurar os links institucionais e redes sociais no painel Admin.
+## 🚀 Como Usar / Deploy
+1. No Discourse, acesse **Admin → Personalizar → Temas → Componentes** e instale via repositório público `https://gitlab.com/segreverso/rodape-responsivo-facil.git`.
+2. Vincule o componente aos temas ativos do Segredin (Dark e Light).
+3. Caso o componente seja reinstalado do zero, utilize `segredin-footer-settings.json` como referência para restaurar os links institucionais e ícones sociais no painel Admin.
 
 ---
 
-## Documentação e Planejamento
-Consulte estado de sincronização com o GitHub, upstream e próximos passos em [ROADMAP.md](ROADMAP.md).
+## 🗺️ Planejamento
+Acompanhe o andamento, prioridades e próximos passos no [ROADMAP.md](ROADMAP.md).
